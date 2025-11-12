@@ -1,0 +1,360 @@
+/* =============================== */
+/* General body and background */
+/* =============================== */
+body {
+   background: url('/Barber_WebSite_v7/Barber_WebSite/_images/background.jpg') no-repeat center center fixed;
+    font-family: 'Georgia', serif;
+    margin: 0;
+    padding: 20px;
+    background-size: cover;
+}
+
+/* =============================== */
+/* Filter bar styles */
+/* =============================== */
+.filter-bar {
+  margin-top: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #000000;
+    padding: 15px;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .filter-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  
+  .filter-field label {
+      color: white;
+      font-weight: bold;
+    }
+  
+  .filter-field select,
+  .filter-field input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    min-width: 160px;
+  }
+  
+  .filter-field select:focus,
+  .filter-field input:focus {
+    border-color: #6228e9;
+    box-shadow: 0 0 4px rgba(98, 40, 233, 0.3);
+  }
+
+/* =============================== */
+/* Main Booking Container Layout */
+/* =============================== */
+.main-container {
+    background: rgba(50, 50, 50, 0.82);
+    border-radius: 16px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 30px 50px;
+    display: flex;
+    position: relative;
+    overflow: visible;
+    gap: 40px;
+    z-index: 1;
+}
+
+/* Centered barber pole image (main overlay) */
+.main-container::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 500px;
+    background: url('./img/barber-pole.png') no-repeat center center;
+    background-size: contain;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.65;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Inside row for form + slideshow */
+.form-carousel-row {
+    display: flex;
+    width: 100%;
+    gap: 40px;
+    z-index: 2;
+}
+
+/* =============================== */
+/* Booking Form Styles */
+/* =============================== */
+.booking-form {
+    flex: 1;
+    min-width: 340px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    position: relative;
+    width: 100%;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    color: #222;
+    font-weight: bold;
+}
+
+.optional {
+    font-style: italic;
+    font-size: 14px;
+    margin-left: 5px;
+    color: #777;
+}
+
+.booking-form input[type=text],
+.booking-form select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    box-shadow: 0 2px 5px #bbb;
+    background: #fff;
+    color: #191919;
+    transition: border 0.2s ease;
+}
+
+.booking-form select:focus,
+.booking-form input[type=text]:focus {
+    border-color: #444;
+}
+
+/* View prices button */
+.view-prices-btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    border-radius: 5px;
+    margin: 14px 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.view-prices-btn:hover {
+    background: #d4af37;
+}
+
+/* Book appointment button */
+.book-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 34px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 2px 7px #222;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: block;
+}
+
+.book-btn:hover {
+    background: #d4af37;
+}
+
+/* =============================== */
+/* Notes Section - FIXED */
+/* =============================== */
+.notes-section {
+    background: rgba(0, 0, 0, 0.05); /* Light gray background */
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.notes-section p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #333 !important; /* DARK TEXT for white background */
+    text-align: left;
+}
+
+/* Individual note paragraphs */
+.note {
+    font-size: 14px;
+    color: #333 !important; /* DARK TEXT for white background */
+    margin: 8px 0;
+    text-align: left;
+}
+/* =============================== */
+/* Slideshow Container - IMPROVED */
+/* =============================== */
+.carousel-section {
+    flex: 1;
+    min-width: 340px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.slideshow-container {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    height: 400px; /* Fixed height for consistency */
+}
+
+.slideshow-container img {
+    width: 100%;
+    height: 400px; /* Fixed height */
+    object-fit: cover; /* Ensures images fill container properly */
+    display: block;
+}
+
+/* Hide the images by default */
+.mySlides {
+    display: none;
+}
+
+/* Fade animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+    color: white;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+    background: rgba(0,0,0,0.5);
+    border-radius: 0 0 8px 0;
+}
+
+/* Prev & Next buttons */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background: rgba(0,0,0,0.5);
+    transition: background 0.3s ease;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+/* =============================== */
+/* Animations */
+/* =============================== */
+.fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* =============================== */
+/* Responsive Behavior */
+/* =============================== */
+@media (max-width: 1100px) {
+    .main-container, .form-carousel-row {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .booking-form, .carousel-section {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .slideshow-container {
+        height: 350px;
+    }
+    
+    .slideshow-container img {
+        height: 350px;
+    }
+    
+    .main-container::before {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .main-container {
+        padding: 20px;
+    }
+    .filter-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .slideshow-container {
+        height: 300px;
+    }
+    .slideshow-container img {
+        height: 300px;
+    }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Review Management</title>
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+    <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="#" id="logo-link"><img src="_images/logo.jpg" alt="Logo"></a> 
+        </div> 
+        <header>Administration</header>
+        <div class="menu-toggle">&#9776;</div> 
+        <div class="nav-links">
+          <a href="adminHome.html">Home</a>
+          <a href="adminAppointment.html">Appointments</a>
+          <a href="adminRecord.html">Records</a>
+          <a href="adminCredit.html">Credits</a>
+          <a href="adminSalary.html">Salary</a>
+          <a href="adminReview.html" class="active">Review Management</a>
+        </div>
+      </div>
+    </nav>
+    <br><br><br><br><br>
+    
+    <h2>Review Management</h2>
+
+    <div class="filter-section">
+        <label for="barberFilter">Filter by Barber:</label>
+        <select id="barberFilter">
+            <option value="all">All Barbers</option>
+            <option>Paul</option>
+            <option>Brahim</option>
+            <option>Alex</option>
+            <option>James</option>
+            <option>Muhammed</option>
+            <option>Divine</option>
+            <option>Sarah</option>
+            <option>Linda</option>
+        </select>
+
+        <label for="statusFilter">Filter by Status:</label>
+        <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+        </select>
+    </div>
+
+    <table id="reviewsTable">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Barber</th>
+                <th>Rating</th>
+                <th>Date</th>
+                <th>Review</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="reviewsTableBody">
+            <!-- Reviews will load here from Firebase -->
+        </tbody>
+    </table>
+
+    <!-- Smart Logo Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+            const logoLink = document.getElementById("logo-link");
+
+            // Admin logo always goes to admin home
+            if (userData && userData.role === "Admin") {
+                logoLink.href = "adminHome.html";
+            } else {
+                logoLink.href = "index.html"; // Fallback for non-admin users
+            }
+        });
+    </script>
+
+    <!-- Firebase -->
+    <script type="module" src="JS/Firebase.js"></script>
+    <script type="module" src="JS/adminReview.js"></script>
+</body>
+</html>

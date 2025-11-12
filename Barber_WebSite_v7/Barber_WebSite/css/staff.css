@@ -1,0 +1,137 @@
+
+
+.staff-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 100px auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.staff-content h1 {
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Main staff table container */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 auto 40px;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.table-container th {
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.table-container td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+}
+
+.table-container tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table-container tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Operating Hours (smaller table) */
+.hours-container {
+  margin-top: 10px; /* extra breathing room after staff table */
+  text-align: center;
+}
+
+.hours-container h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hours-table {
+  width: 45%;            /* smaller than the staff table */
+  margin: 0 auto;        /* centered */
+  background: white;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.hours-table th {
+  background-color: #333;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.hours-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+  text-align: center;
+}
+
+.hours-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.hours-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .staff-content h1 {
+    font-size: 2rem;
+  }
+  .table-container th,
+  .table-container td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  .hours-table {
+    width: 70%;
+  }
+  .hours-container h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .staff-content h1 {
+    font-size: 1.5rem;
+  }
+  .table-container th,
+  .table-container td {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  .hours-table {
+    width: 90%;
+  }
+  .hours-container h2 {
+    font-size: 1.4rem;
+  }
+}

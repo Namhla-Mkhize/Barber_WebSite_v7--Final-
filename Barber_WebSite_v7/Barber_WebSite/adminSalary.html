@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Salary Management</title>
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+    <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="#" id="logo-link"><img src="_images/logo.jpg" alt="Logo"></a> 
+        </div> 
+        <header>Administration</header>
+        <div class="menu-toggle">&#9776;</div> 
+        <div class="nav-links">
+          <a href="adminHome.html">Home</a>
+          <a href="adminAppointment.html">Appointments</a>
+          <a href="adminRecord.html">Records</a>
+          <a href="adminCredit.html">Credits</a>
+          <a href="adminSalary.html" class="active">Salary</a>
+          <a href="adminReview.html">Review Management</a>
+        </div>
+      </div>
+    </nav>
+    <br><br><br><br><br>
+    
+    <h2>Salary Calculator</h2>
+
+    <form id="salaryForm">
+        <label for="barberName">Barber Name</label>
+        <select id="barberName" required>
+            <option value="">Select Worker</option>
+            <option>Paul</option>
+            <option>Brahim</option>
+            <option>Alex</option>
+            <option>James</option>
+            <option>Muhammed</option>
+            <option>Divine</option>
+            <option>Sarah</option>
+            <option>Linda</option>
+        </select>
+
+        <label for="period">Pay Period</label>
+        <select id="period" required>
+            <option value="monthly">Monthly</option>
+            <option value="weekly">Weekly</option>
+        </select>
+        
+        <label for="periodDate">Period Date</label>
+        <input type="month" id="periodDate" required />
+        
+        <label for="hoursWorked">Hours Worked</label>
+        <input type="number" id="hoursWorked" min="0" step="0.25" required />
+
+        <label for="hourlyRate">Hourly Rate (R)</label>
+        <input type="number" id="hourlyRate" min="0" step="0.01" value="100" required />
+
+        <label for="commission">Commission (%)</label>
+        <input type="number" id="commission" min="0" max="100" step="0.1" required />
+
+        <label for="bonuses">Bonuses (R)</label>
+        <input type="number" id="bonuses" min="0" step="0.01" value="0" />
+
+        <label for="deductions">Deductions (R)</label>
+        <input type="number" id="deductions" min="0" step="0.01" value="0" />
+        
+        <button type="button" id="calculateBtn">Calculate Salary</button>
+    </form>
+
+    <div class="result" id="salaryResult" style="display:none;">
+        <h3>Salary Breakdown</h3>
+        <p><strong>Base Salary:</strong> R<span id="baseSalary"></span></p>
+        <p><strong>Commission:</strong> R<span id="commissionAmt"></span></p>
+        <p><strong>Bonuses:</strong> R<span id="bonusesAmt"></span></p>
+        <p><strong>Deductions:</strong> R<span id="deductionsAmt"></span></p>
+        <p><strong>Total Salary Payable:</strong> R<span id="totalSalary"></span></p>
+        <button type="button" id="saveSalaryBtn">Save Salary Record</button>
+    </div>
+
+    <h3>Salary Records</h3>
+    <table id="salaryTable">
+        <thead>
+            <tr>
+                <th>Barber</th>
+                <th>Period</th>
+                <th>Hours</th>
+                <th>Base Salary</th>
+                <th>Commission</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="salaryTableBody">
+            <!-- Salary records will load here -->
+        </tbody>
+    </table>
+
+    <!-- Smart Logo Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+            const logoLink = document.getElementById("logo-link");
+
+            // Admin logo always goes to admin home
+            if (userData && userData.role === "Admin") {
+                logoLink.href = "adminHome.html";
+            } else {
+                logoLink.href = "index.html"; // Fallback for non-admin users
+            }
+        });
+    </script>
+
+    <!-- Firebase -->
+    <script type="module" src="JS/Firebase.js"></script>
+    <script type="module" src="JS/adminSalary.js"></script>
+
+    <script>
+        // Set default period to current month
+        document.getElementById('periodDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>

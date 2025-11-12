@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Appointments</title>
+  <link rel="stylesheet" href="css/c&r.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+  <div class="wrapper">
+    <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="signup.html"><img src="_images/logo.jpg" alt="Logo"></a>
+        </div>
+        <div class="menu-toggle">&#9776;</div> 
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Staff.html">Salon Info</a>
+        <a href="Prices1.html">Prices</a>
+        <a href="contact.html">Contact Us</a> 
+         <a href="product.html">Products</a> 
+          <a href="review.html">Review </a> 
+        <a href="booking_type.html">Book Appointment</a> 
+         <a href="reschedule.html">Rescheduling</a>  
+         <a href="chatbot.html">Chatbot</a>  
+        <a href="login.html" class="login-btn">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <div class="booking-box">
+        <h1>Manage Your Appointments</h1>
+
+        <h2>Rescheduling and Cancellation Policy</h2>
+        <p>At Tupac Unisex Salon, we understand that unforeseen circumstances may require changes to your appointment schedule. 
+        To ensure fairness to our stylists and other clients, we have implemented the following rescheduling policy:</p>
+        <ul>
+          <li>Notice Period: A minimum of 24 hours' notice is required for rescheduling or canceling an appointment.</li>
+          <li>Rescheduling Fee: Less than 24 hours' notice may incur a 25% fee.</li>
+          <li>Cancellation Policy: Less than 24 hours' notice results in a 30% charge.</li>
+        </ul>
+
+        <!-- Loading State -->
+        <div id="loading">Loading your appointments...</div>
+
+        <!-- Current Appointments (Booked Status) -->
+        <div id="current-appointments-section" style="display:none;">
+          <h2>Current Appointments</h2>
+          <div class="table-container">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Appointment ID</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Service</th>
+                  <th>Barber</th>
+                  <th>Location</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="current-appointments-body">
+                <!-- Dynamically populated with Booked status appointments -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Past Appointments (Completed Status) -->
+        <div id="past-appointments-section" style="display:none;">
+          <h2>Appointment History</h2>
+          <div class="table-container">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Appointment ID</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Service</th>
+                  <th>Barber</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="past-appointments-body">
+                <!-- Dynamically populated with Completed status appointments -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- No Appointments Message -->
+        <div id="no-appointments" style="display:none;">
+          <p>You have no appointments.</p>
+          <a href="booking_type.html" class="btn">Book Now</a>
+        </div>
+
+        <!-- Reschedule Modal (hidden by default) -->
+        <div id="reschedule-modal" style="display:none;">
+          <div class="modal-content">
+            <h3>Reschedule Appointment</h3>
+            <form id="reschedule-form">
+              <input type="hidden" id="editing-appointment-id">
+              
+              <label for="date">Select New Date:</label>
+              <input type="date" id="date" name="date" required>
+              <br>
+
+              <label for="time">Select New Time:</label>
+              <select id="time" name="time" required>
+                <option value="">Select a time</option>
+              </select>
+              <br>
+
+              <div class="modal-buttons">
+                <button type="submit" class="Reschedule">Confirm Reschedule</button>
+                <button type="button" id="cancel-reschedule">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <script type="module" src="JS/reschedule.js"></script>
+</body>
+</html>

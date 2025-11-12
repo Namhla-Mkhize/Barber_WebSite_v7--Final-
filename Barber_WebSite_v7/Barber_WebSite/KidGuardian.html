@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guardian Details Booking</title>
+    <link rel="stylesheet" href="css/kidg.css">
+    <link rel="stylesheet" href="css/nav.css">
+</head> 
+<body>
+    <nav>
+        <div class="nav-container">
+          <div class="nav-logo">
+             <a href="signup.html"><img src="_images/logo.jpg" alt="Logo"></a>
+          </div>
+      
+          <div class="menu-toggle">&#9776;</div> 
+      
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="Staff.html">Salon Info</a>
+          <a href="Prices1.html">Prices</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="prouduct.html">Product</a>
+          <a href="review.html">Review</a>
+          <a href="booking_type.html">Book</a>
+          <a href="reschedule.html">Reschedule</a>
+        </div>
+        </div>
+      </nav>
+
+    <!-- Main container with form -->
+    <div class="main-container">
+        <form id="guardian-form" class="guardian-form">
+            <h2 class="form-title">Guardian Details</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gname">Name:</label>
+                    <input type="text" id="gname" placeholder="Enter guardian name" required>
+                </div>
+                <div class="form-group">
+                    <label for="gsurname">Surname:</label>
+                    <input type="text" id="gsurname" placeholder="Enter guardian surname" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gemail">Email:</label>
+                    <input type="email" id="gemail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="gphone">Phone Number:</label>
+                    <input type="text" id="gphone" placeholder="Enter phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="gtimeA">Time of Arrival:</label>
+                    <input type="time" id="gtimeA">
+                </div>
+                <div class="form-group">
+                    <label for="gtimeD">Time of Departure:</label>
+                    <input type="time" id="gtimeD">
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="grelation">Relationship to child:</label>
+                <div class="select-wrap">
+                    <select id="grelation" required>
+                        <option value="">Select relationship</option>
+                        <option value="Guardian">Guardian</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Relative">Relative</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span class="dropdown-icon">&#9660;</span>
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label for="gallergy">Any allergies to hair products (Optional)</label>
+                <input type="text" id="gallergy" placeholder="List any allergies">
+            </div>
+            <div class="form-info">
+                We ensure safety on our shops, your child will be in our care.<br>
+                We have a child-friendly environment and our staff is trained to handle children with care.<br>
+                We guarantee that our employees are properly trained when it<br>
+                comes to children and offer a friendly atmosphere.
+            </div>
+            <button type="submit" class="continue-btn">Continue to payment</button>
+        </form>
+    </div>  
+    <script type="module" src="JS/kidGuardian.js"></script>
+</body>
+</html>

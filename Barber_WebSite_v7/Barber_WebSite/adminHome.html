@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - Home</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="#" id="logo-link"><img src="_images/logo.jpg" alt="Logo"></a>
+      </div>
+      <header>Administration</header>
+
+      <div class="menu-toggle">&#9776;</div>
+
+      <div class="nav-links">
+        <a href="adminHome.html" class="active">Home</a>
+        <a href="adminAppointment.html">Appointments</a>
+        <a href="adminRecord.html">Records</a>
+        <a href="adminCredit.html">Credits</a>
+        <a href="adminSalary.html">Salary</a>
+        <a href="adminReview.html">Review Management</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Upcoming Appointments</h2>
+      <table class="appointments-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Barber</th>
+            <th>Date / Time</th>
+            <th>Service</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="appointments-body">
+          <!-- Dynamic rows will populate here -->
+        </tbody>
+      </table>
+      <p id="no-appointments-msg" style="display:none;">No appointments found.</p>
+    </section>
+
+    <section class="quick-actions">
+      <a href="adminAppointment.html" class="action-btn">Add Appointment</a>
+      <a href="adminRecord.html" class="action-btn">Add Daily Record</a>
+      <a href="adminReview.html" class="action-btn">Manage Reviews</a>
+    </section>
+  </main>
+
+  <!-- Firebase and Admin JS -->
+  <script type="module" src="JS/Firebase.js"></script>
+  <script type="module" src="JS/adminHome.js"></script>
+  
+  <!-- Smart Logo and Logout Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+      const logoLink = document.getElementById("logo-link");
+      const navLinks = document.querySelector(".nav-links");
+
+      // Admin logo always goes to admin home
+      if (userData && userData.role === "Admin") {
+        logoLink.href = "adminHome.html";
+        
+        // Add logout button for admin
+        const logoutLink = document.createElement("a");
+        logoutLink.textContent = "Logout";
+        logoutLink.href = "#";
+        logoutLink.style.color = "#fff";
+        logoutLink.style.marginLeft = "15px";
+        logoutLink.addEventListener("click", () => {
+          localStorage.removeItem("loggedInUser");
+          window.location.href = "index.html";
+        });
+
+        // Add to navbar
+        navLinks.appendChild(logoutLink);
+        
+      } else {
+        logoLink.href = "index.html"; // Fallback for non-admin users
+      }
+    });
+  </script>
+</body>
+</html>

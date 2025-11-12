@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salon Review</title>
+    <link rel="stylesheet" href="css/review.css">
+    <link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <div class="header">
+        <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="signup.html"><img src="_images/logo.jpg" alt="Logo"></a>
+        </div>
+    
+        <div class="menu-toggle">&#9776;</div> 
+    
+        <div class="nav-links">
+         <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="Staff.html">Salon Info</a>
+          <a href="Prices1.html">Prices</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="prouduct.html">Prouduct</a>
+          <a href="review.html">Review</a>
+          <a href="booking_type.html">Book</a>
+          <a href="reschedule.html">Reschedule</a>
+        </div>
+      </div>
+    </nav>
+    </div>
+    <br><br><br>
+    
+    <!-- Main Review Form Container -->
+    <div class="main-container">
+        <form class="review-form" autocomplete="off">
+            <h2>REVIEW</h2>
+
+            <p>We value your feedback! Please take a moment to share your experience with us.</p>
+            <hr>
+            
+            <label for="fname">Firstname</label>
+            <input type="text" id="fname" name="fname">
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            
+            <label for="barber">Barber / Hairstylist</label>
+            <div class="form-group">
+                <select id="barberSelect" name="barber">
+                    <option value="">Select Barber</option>
+                    <option>Paul</option>
+                    <option>Brahim</option>
+                    <option>Alex</option>
+                    <option>James</option>
+                    <option>Muhammed</option>
+                    <option>Divine</option>
+                    <option>Sarah</option>
+                    <option>Linda</option>
+                </select>
+            </div>
+            
+            <label>Rating</label>
+            <div class="star-rating">
+                <span class="star" data-value="1">&#9733;</span>
+                <span class="star" data-value="2">&#9733;</span>
+                <span class="star" data-value="3">&#9733;</span>
+                <span class="star" data-value="4">&#9733;</span>
+                <span class="star" data-value="5">&#9733;</span>
+            </div>
+            <input type="hidden" id="ratingValue" value="0">
+            
+            <label for="reason">Review Comment</label>
+            <textarea id="reason" name="reason" rows="3"></textarea>
+            
+            <button type="submit" class="send-btn">SUBMIT REVIEW</button>
+        </form>
+    </div>
+
+  <!-- Reviews Display Section -->
+<div class="reviews-section">
+    <h2>Customer Reviews</h2>
+    <div id="approvedReviewsContainer">
+        <!-- approvedreviews.js will populate reviews here -->
+    </div>
+</div>
+
+    <!-- Firebase -->
+    <script type="module" src="JS/Firebase.js"></script>
+    <script type="module" src="JS/review.js"></script>
+    <script type="module" src="JS/approved-reviews.js"></script>
+</body>
+</html>

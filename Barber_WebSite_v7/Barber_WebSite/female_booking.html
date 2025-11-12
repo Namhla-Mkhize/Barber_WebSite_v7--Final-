@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hairstylist - Adults</title>
+  <link rel="stylesheet" href="css/kidbooking.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="signup.html"><img src="_images/logo.jpg" alt="Logo"></a>
+      </div>
+
+      <div class="menu-toggle">&#9776;</div>
+
+      <div class="nav-links">
+ <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Staff.html">Staff</a>
+        <a href="Prices1.html">Prices</a>
+        <a href="contact.html">Contact Us</a> 
+         <a href="product.html">Products</a> 
+          <a href="review.html">Review </a> 
+        <a href="booking_type.html">Book Appointment</a> 
+         <a href="reschedule.html">Rescheduling</a>  
+         <a href="chatbot.html">Chatbot</a>  
+        <a href="login.html" class="login-btn">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Filter/Search Bar -->
+  <div class="filter-bar">
+    <div class="filter-field">
+      <label for="location">Location:</label>
+      <select id="location" name="location">
+        <option value="208 Mark Street Vryheid">208 Mark Street Vryheid</option>
+        <option value="198 Kerk Street Vryheid">198 Kerk Street Vryheid</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="appointment-date">Date:</label>
+      <input type="date" id="appointment-date" name="appointment-date" class="input-box" required>
+    </div>
+
+    <div class="filter-field">
+      <label for="appointment-time">Time:</label>
+      <select id="appointment-time" name="appointment-time" class="input-box" required>
+        <option value="">Select a time</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Main Booking Form Container -->
+  <div class="main-container">
+    <div class="form-carousel-row">
+
+      <form id="booking-form" class="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">Name:</label>
+            <input type="text" id="first-name" name="first-name" placeholder="Enter first name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Surname:</label>
+            <input type="text" id="last-name" name="last-name" placeholder="Enter surname" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hairstyle">Hairstyle:</label>
+          <select id="hairstyle" name="hairstyle" required>
+            <!-- CHANGED TO LOWERCASE TO MATCH FIRESTORE -->
+            <option value="cornrows">Cornrows</option>
+            <option value="box braids">Box Braids</option>
+            <option value="knotless braids">Knotless Braids</option>
+            <option value="brush cut">Brush Cut</option>
+            <option value="short style">Short Style</option>
+            <option value="long style">Long Style</option>
+            <option value="faux locs">Faux Locs</option>
+            <option value="bob wig install">Bob Wig Install</option>
+            <option value="straight weave">Straight Weave</option>
+            <option value="curly weave">Curly Weave</option>
+            <option value="short style + dye">Short Style + Dye</option>
+            <option value="long style + dye">Long Style + Dye</option>
+            <option value="bleach + dye">Bleach + Dye</option>
+            <option value="black dye only">Black Dye Only</option>
+            <option value="dye only">Dye Only</option>
+            <option value="natural hair treatment">Natural Hair Treatment</option>
+            <option value="wash & blow dry">Wash & Blow Dry</option>
+            <option value="relaxer treatment">Relaxer Treatment</option>
+            <option value="dreadlocks retwist">Dreadlocks Retwist</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="dye">Dye: <span class="optional">(optional)</span></label>
+          <select id="dye" name="dye">
+            <option value="">None</option>
+            <option value="JET BLACK">JET BLACK</option>
+            <option value="NAVY">NAVY</option>
+            <option value="CHOCOLATE">CHOCOLATE</option>
+            <option value="BURGUNDY">BURGUNDY</option>
+            <option value="LILAC MIST">LILAC MIST</option>
+            <option value="SWEET PEA PINK">SWEET PEA PINK</option>
+            <option value="ULTRA VIOLET">ULTRA VIOLET</option>
+            <option value="BEACH BLONDE">BEACH BLONDE</option>
+            <option value="SUN GLOW">SUN GLOW</option>
+            <option value="ROYAL BLUE">ROYAL BLUE</option>
+            <option value="MAHOGANY">MAHOGANY</option>
+            <option value="CYCLAMEN">CYCLAMEN</option>
+            <option value="RUBY RED">RUBY RED</option>
+            <option value="RICH COPPER">RICH COPPER</option>
+            <option value="PASSION PLUM">PASSION PLUM</option>
+            <option value="CARAMEL BLONDE">CARAMEL BLONDE</option>
+            <option value="AUBURN">AUBURN</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="hairStylist">Hair Stylist:</label>
+          <select id="hairStylist" name="hairStylist" required>
+            <option value="Divine">Divine</option>
+            <option value="Sarah">Sarah</option>
+            <option value="Linda">Linda</option>
+          </select>
+        </div>
+
+        <button type="button" class="book-btn" onclick="window.location.href='Prices1.html'">View prices</button>
+
+        <p class="note">* Prices may vary based on the selected hairstyle and dye options.</p>
+        <p class="note">* Bookings are subject to availability — we recommend booking in advance.</p>
+        <p class="note">* To cancel or reschedule, please contact us at least 24 hours in advance.</p>
+
+        <!-- FIXED: Removed onclick to allow JavaScript form submission -->
+        <button type="submit" class="book-btn">Continue</button>
+      </form>
+
+      <!-- Slideshow -->
+      <div class="slideshow-container">
+        <div class="mySlides fade">
+          <div class="numbertext">1 / 11</div>
+          <img src="_images/fstyle1.jpg" style="width:100%">
+        </div>
+        <div class="mySlides fade">
+          <div class="numbertext">2 / 11</div>
+          <img src="_images/fstyle2.jpg" style="width:100%">
+        </div>
+        <div class="mySlides fade">
+          <div class="numbertext">3 / 11</div>
+          <img src="_images/fstyle3.jpg" style="width:100%">
+        </div>
+        <div class="mySlides fade">
+          <div class="numbertext">4 / 11</div>
+          <img src="_images/fstyle4.jpg" style="width:100%">
+        </div>
+        <div class="mySlides fade">
+          <div class="numbertext">5 / 11</div>
+          <img src="_images/fstyle5.jpg" style="width:100%">
+        </div>
+        <div class="mySlides fade">
+          <div class="numbertext">6 / 11</div>
+          <img src="_images/fstyle6.jpg" style="width:100%">
+        </div>
+        <div class="mySlides fade">
+          <div class="numbertext">7 / 11</div>
+          <img src="_images/fstyle7.jpg" style="width:100%">
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 1;
+    showSlides(slideIndex);
+
+    function plusSlides(n) { showSlides(slideIndex += n); }
+    function currentSlide(n) { showSlides(slideIndex = n); }
+
+    function showSlides(n) {
+      const slides = document.getElementsByClassName("mySlides");
+      if (n > slides.length) slideIndex = 1;
+      if (n < 1) slideIndex = slides.length;
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slides[slideIndex - 1].style.display = "block";
+    }
+  </script>
+
+  <!-- Female booking JS -->
+  <script type="module" src="JS/Firebase.js"></script>
+  <script type="module" src="JS/femalebooking.js"></script>
+</body>
+</html>

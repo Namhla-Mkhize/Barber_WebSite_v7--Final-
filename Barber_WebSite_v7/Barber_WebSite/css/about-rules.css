@@ -1,0 +1,52 @@
+
+.text-section ol,
+.text-section ul {
+  margin: 20px auto;
+  list-style-position: inside;
+  text-align: left;
+ 
+ 
+}
+
+.text-section li {
+  margin-bottom: 15px;
+}
+
+.mission-box {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-left: 4px solid #d4af37;
+  margin: 30px auto;
+  display: inline-block;
+  text-align: left;
+}
+
+.rules-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 28px;
+  background: #d4af37;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.rules-button:hover {
+  background: #c19b2e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mission-box {
+    width: 90%;
+    padding: 15px;
+    font-size: 14px;
+  }
+  .rules-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

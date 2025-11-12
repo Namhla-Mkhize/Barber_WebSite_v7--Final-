@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Credit Management</title>
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+    <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="#" id="logo-link"><img src="_images/logo.jpg" alt="Logo"></a> 
+        </div> 
+        <header>Administration</header>
+        <div class="menu-toggle">&#9776;</div> 
+        <div class="nav-links">
+          <a href="adminHome.html">Home</a>
+          <a href="adminAppointment.html">Appointments</a>
+          <a href="adminRecord.html">Records</a>
+          <a href="adminCredit.html" class="active">Credits</a>
+          <a href="adminSalary.html">Salary</a>
+          <a href="adminReview.html">Review Management</a>
+        </div>
+      </div>
+    </nav>
+    <br><br><br><br><br>
+    
+    <h2>Credit Management</h2>
+
+    <form id="creditForm">
+        <label for="barber">Barber:</label>
+        <select id="barber" name="barber" required>
+            <option value="">Select Worker</option>
+            <option>Paul</option>
+            <option>Brahim</option>
+            <option>Alex</option>
+            <option>James</option>
+            <option>Muhammed</option>
+            <option>Divine</option>
+            <option>Sarah</option>
+            <option>Linda</option>
+        </select>
+
+        <label for="amount">Amount Borrowed (R):</label>
+        <input type="number" id="amount" name="amount" min="0" required />
+
+        <label for="dateBorrowed">Date Borrowed:</label>
+        <input type="date" id="dateBorrowed" name="dateBorrowed" required />
+
+        <label for="notes">Notes (optional):</label>
+        <textarea id="notes" name="notes" rows="3" style="max-width:350px;"></textarea>
+
+        <button type="button" id="addCreditBtn">Add Credit</button>
+    </form>
+
+    <h3>Credit Records</h3>
+    <table id="creditTable">
+        <thead>
+            <tr>
+                <th>Barber</th>
+                <th>Amount (R)</th>
+                <th>Date Borrowed</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="creditTableBody">
+            <!-- Credits will load here from Firebase -->
+        </tbody>
+    </table>
+
+    <!-- Firebase -->
+    <script type="module" src="/JS/Firebase.js"></script>
+    <script type="module" src="JS/adminCredit.js"></script>
+
+    <!-- Smart Logo Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+            const logoLink = document.getElementById("logo-link");
+
+            // Admin logo always goes to admin home
+            if (userData && userData.role === "Admin") {
+                logoLink.href = "adminHome.html";
+            } else {
+                logoLink.href = "index.html"; // Fallback for non-admin users
+            }
+        });
+    </script>
+
+    <script>
+        // Set default date to today
+        document.getElementById('dateBorrowed').valueAsDate = new Date();
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Appointments</title>
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+   
+     <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="#" id="logo-link"><img src="_images/logo.jpg" alt="Logo"></a> 
+        </div> <header>Administration</header>
+   
+        <div class="menu-toggle">&#9776;</div> 
+    
+        <div class="nav-links">
+           <a href="adminHome.html">Home</a>
+           <a href="adminAppointment.html" class="active">Appointments</a>
+           <a href="adminRecord.html">Records</a>
+           <a href="adminCredit.html">Credits</a>
+           <a href="adminSalary.html">Salary</a>
+           <a href="adminReview.html">Review Management</a>
+        </div>
+      </div>
+    </nav>
+    <br><br><br><br><br>
+    
+    <h2>Weekly Appointments</h2>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by Appointment ID"/>
+        <button onclick="search()">Search</button>
+    </div>
+
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>ID</th><th>Customer</th><th>Barber</th><th>Date/Time</th><th>Service</th><th>Status</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="firebase-appointments-body">
+            <!-- Firebase data will load here -->
+        </tbody>
+    </table>
+
+    <!-- Smart Logo Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+            const logoLink = document.getElementById("logo-link");
+
+            // Admin logo always goes to admin home
+            if (userData && userData.role === "Admin") {
+                logoLink.href = "adminHome.html";
+            } else {
+                logoLink.href = "index.html"; // Fallback for non-admin users
+            }
+        });
+    </script>
+    
+    <script>
+      function toggleReschedule(btn) {
+        const tr = btn.closest('tr');
+        const nextTr = tr.nextElementSibling;
+        const form = nextTr.querySelector('.reschedule-form');
+        form.style.display = form.style.display === 'block' ? 'none' : 'block';
+      }
+      function saveReschedule(btn) {
+        const form = btn.closest('.reschedule-form');
+        const newDateTime = form.querySelector('input').value;
+        if(!newDateTime) {
+          alert('Please select date and time');
+          return;
+        }
+        const appointmentsTable = document.getElementById('appointmentsTable');
+        const rescheduleRow = form.closest('tr');
+        const mainRow = rescheduleRow.previousElementSibling;
+        mainRow.cells[3].textContent = newDateTime.replace('T',' ');
+        toggleReschedule(mainRow.querySelector('button'));
+        alert('Appointment rescheduled');
+      }
+      function completeAppointment(btn) {
+        if (confirm('Mark this appointment as completed?')) {
+          const row = btn.closest('tr');
+          row.cells[5].textContent = 'Completed';
+          alert('Appointment marked as completed');
+        }
+      }
+      function search() {
+        const input = document.getElementById('searchInput').value.trim().toUpperCase();
+        const table = document.getElementById('appointmentsTable');
+        const trs = table.querySelectorAll('tbody tr');
+        trs.forEach((tr, i) => {
+          if(i % 2 === 0) { // Only main rows
+            const apptId = tr.cells[0].textContent.toUpperCase();
+            tr.style.display = apptId.includes(input) || !input ? '' : 'none';
+            const nextTr = tr.nextElementSibling;
+            if(nextTr) nextTr.style.display = tr.style.display;
+          }
+        });
+      }
+    </script>
+
+    <!-- Firebase scripts -->
+    <script type="module" src="JS/Firebase.js"></script>
+    <script type="module" src="JS/adminAppointment.js"></script>
+</body>
+</html>

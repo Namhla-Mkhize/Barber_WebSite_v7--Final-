@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Record</title>
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+   
+     <nav>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="#" id="logo-link"><img src="_images/logo.jpg" alt="Logo"></a> 
+        </div> <header>Administration</header>
+   
+        <div class="menu-toggle">&#9776;</div> 
+    
+        <div class="nav-links">
+            <a href="adminHome.html">Home</a>
+            <a href="adminAppointment.html">Appointments</a>
+            <a href="adminRecord.html" class="active">Records</a>
+            <a href="adminCredit.html">Credits</a>
+            <a href="adminSalary.html">Salary</a>
+            <a href="adminReview.html">Review Management</a>
+        </div>
+      </div>
+    </nav>
+    <br><br><br><br><br>
+    
+    <h2>Daily Record</h2>
+    
+    <form id="recordForm">
+        <label for="recordDate">Date:</label>
+        <input type="date" id="recordDate" name="recordDate" />
+        
+        <label for="barberName">Barber:</label>
+        <select id="barberName" name="barberName">
+            <option value="">Select Barber</option>
+            <option>Paul</option>
+            <option>Brahim</option>
+            <option>Alex</option>
+            <option>James</option>
+            <option>Muhammed</option>
+            <option>Divine</option>
+            <option>Sarah</option>
+            <option>Linda</option>
+        </select>
+
+        <label for="earningsAmount">Total Earnings (R):</label>
+        <input type="number" id="earningsAmount" name="earningsAmount" />
+
+        <button type="button" id="addRecordBtn">Add Record</button>
+    </form>
+
+    <div class="nav-buttons">
+        <button onclick="changeMonth(-1)">Previous Month</button>
+        <button onclick="changeMonth(1)">Next Month</button>
+    </div>
+    
+    <br>
+    
+    <h2>Monthly Summary</h2>
+    <table id="monthlySummary">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Barber</th>
+                <th>Earnings (R)</th>
+            </tr>
+        </thead>
+        <tbody id="summaryBody">
+            <!-- Records will load here from Firebase -->
+        </tbody>
+    </table>
+
+    <!-- Smart Logo Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+            const logoLink = document.getElementById("logo-link");
+
+            // Admin logo always goes to admin home
+            if (userData && userData.role === "Admin") {
+                logoLink.href = "adminHome.html";
+            } else {
+                logoLink.href = "index.html"; // Fallback for non-admin users
+            }
+        });
+    </script>
+
+    <!-- Firebase -->
+    <script type="module" src="JS/Firebase.js"></script>
+    <script type="module" src="JS/adminRecord.js"></script>
+
+    <script>
+        // Initialize date to today
+        document.getElementById('recordDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>

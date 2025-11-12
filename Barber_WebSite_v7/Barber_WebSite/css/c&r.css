@@ -1,0 +1,138 @@
+body {
+  background-image: url('../_images/background.jpg');
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* MAIN CONTENT CONTAINER */
+.main-content {
+  background-color: rgba(0, 0, 0, 0.75);
+  padding: 40px;
+  color: white;
+  border-radius: 12px;
+  margin: 120px auto;
+  width: 90%;
+  max-width: 1200px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.6);
+}
+
+/* TITLES */
+.main-content h1 {
+  font-size: 42px;
+  margin-bottom: 25px;
+  color: #d4af37;
+  text-align: center;
+}
+
+.main-content h2 {
+  margin-top: 40px;
+  margin-bottom: 15px;
+  font-size: 28px;
+  color: #d4af37;
+}
+
+/* TABLE CONTAINER */
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* TABLE STYLING */
+.appointments-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  color: white;
+}
+
+.appointments-table thead {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.appointments-table th,
+.appointments-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 18px;
+}
+
+.appointments-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: 0.3s;
+}
+
+/* BUTTONS */
+button,
+.btn {
+  background-color: #000000;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  display: inline-block;
+}
+
+button:hover,
+.btn:hover {
+  background-color: #d4af37;
+}
+
+/* ACTION BUTTONS IN TABLE */
+.appointments-table button {
+  width: 120px;                /* makes columns uniform */
+  margin: 3px;
+}
+
+/* FORM INPUTS */
+input[type="date"],
+input[type="time"],
+input[type="text"],
+select {
+  margin: 8px 0;
+  width: 280px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+/* MODAL */
+#reschedule-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#reschedule-modal .modal-content {
+  background: #222;
+  padding: 25px;
+  border-radius: 10px;
+  width: 380px;
+  text-align: center;
+  border: 1px solid #d4af37;
+}
+
+.modal-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-buttons button {
+  width: 48%;
+}

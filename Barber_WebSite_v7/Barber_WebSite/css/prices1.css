@@ -1,0 +1,87 @@
+body {
+            background-image: url('/Barber_WebSite/_images/background.jpg');
+            font-family: 'Georgia', serif;
+            margin: 100;
+            padding: 0;
+        }
+
+        /* Main container */
+
+        
+        .main-container {
+            margin: 0 auto;
+            margin-top: 16px;
+            background: #fff;
+            width: 75%;
+            min-width: 370px;
+            border-radius: 20px;
+            box-shadow: 2px 8px 22px #aaa;
+            position: relative;
+            padding-bottom: 30px;
+        }
+        /* Section headers */
+        .section-headers {
+            display: flex;
+        }
+        .section-header {
+            flex: 1;
+            padding: 24px 0 14px 0;
+            text-align: center;
+            font-size: 32px;
+            
+            font-weight: normal;
+            background: #191919;
+            color: #fff;
+        }
+        .section-header.barber {
+            background: none;
+            color: #191919;
+        }
+        /* Table styles */
+        .price-table {
+            width: 90%;
+            margin: 32px auto 20px auto;
+            border-collapse: collapse;
+            font-size: 20px;
+        }
+        .price-table th, .price-table td {
+            padding: 12px 8px;
+            border: 1px solid #ccc;
+        }
+        .price-table th {
+            background: #fff;
+            color: #191919;
+            font-weight: bold;
+            text-align: left;
+            font-size: 22px;
+        }
+        .price-table td {
+            background: #fff;
+            color: #191919;
+            font-size: 19px;
+        }
+        /* Back button */
+        .back-btn {
+            display: block;
+            margin: 0 auto 18px auto;
+            padding: 8px 32px;
+            background: #191919;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 2px 6px #ccc;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background: #444;
+        }
+        @media (max-width: 600px) {
+            .main-container { width: 98%; }
+            .header { flex-direction: column; align-items: flex-start; }
+            .nav { text-align: left; }
+            .section-headers { flex-direction: column; }
+            .section-header { font-size: 22px; padding: 12px 0 8px 0; }
+        }

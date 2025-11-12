@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Booking</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html"><img src="_images/logo.jpg" alt="Logo"></a>
+      </div>
+  
+      <div class="menu-toggle">&#9776;</div> 
+  
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Staff.html">Staff</a>
+        <a href="Prices1.html">Prices</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="booking_type.html">Book</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="manage-booking-box">
+      <h2>Manage Your Appointment</h2>
+
+      <div class="appointment-details">
+        <h3>Your Appointment</h3>
+        <p><strong>Date:</strong> 25 August 2025</p>
+        <p><strong>Time:</strong> 14:00</p>
+        <p><strong>Service:</strong> Haircut & Wash</p>
+      </div>
+
+      <div class="reschedule-section">
+        <h3>Reschedule Appointment</h3>
+        <form action="#">
+          <label for="new-date">New Date:</label>
+          <input type="date" id="new-date" name="new-date" required>
+
+          <label for="new-time">New Time:</label>
+          <input type="time" id="new-time" name="new-time" required>
+
+          <button type="submit">Reschedule</button>
+        </form>
+      </div>
+
+      <div class="cancel-section">
+        <h3>Cancel Appointment</h3>
+        <p>If you no longer wish to attend, you can cancel your appointment.</p>
+        <form action="#">
+          <button type="submit" class="cancel-button">Cancel Appointment</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

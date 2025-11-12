@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment</title>
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/payment.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html"><img src="_images/logo.jpg" alt="Logo"></a>
+      </div>
+      <div class="menu-toggle">&#9776;</div> 
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Staff.html">Staff</a>
+        <a href="Prices1.html">Prices</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="booking_type.html">Book</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Payment Section -->
+  <section class="payment-section">
+    <div class="two-columns">
+
+      <!-- LEFT CARD: Appointment Summary -->
+      <div class="card" id="summary-card">
+        <h2>Appointment Summary</h2>
+        <div class="info-item"><span>Appointment ID:</span> <span class="appointment-id"></span></div>
+        <div class="info-item"><span>Customer:</span> <span class="customer-name"></span></div>
+        <div class="info-item"><span>Service:</span> <span class="service-name"></span></div>
+        <div class="info-item"><span>Dye:</span> <span class="dye-name"></span></div>
+        <div class="info-item"><span>Location:</span> <span class="location-name"></span></div>
+        <div class="info-item"><span>Date:</span> <span class="appointment-date"></span></div>
+        <div class="info-item"><span>Time:</span> <span class="appointment-time"></span></div>
+        <div class="info-item"><span>Stylist:</span> <span class="stylist-name"></span></div>
+        <div class="info-item"><span>Duration:</span> <span class="duration"></span></div>
+        <div class="info-item" style="font-weight:600; font-size:16px;"><span>Total:</span> <span class="total-amount"></span></div>
+      </div>
+
+      <!-- RIGHT CARD: Payment Details -->
+      <div class="card" id="payment-card">
+        <h2>Payment Details</h2>
+        <form id="payment-form">
+
+          <label>Payment Method</label>
+          <select name="payment_method" id="payment_method" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="paypal">PayPal</option>
+            <option value="cash">Cash on Arrival</option>
+            <option value="eft">EFT / SnapScan</option>
+          </select>
+
+          <!-- Card Details -->
+          <div id="card-section">
+            <label>Cardholder Name</label>
+            <input type="text" name="card_name" placeholder="John Doe">
+
+            <label>Card Number</label>
+            <input type="text" name="card_number" maxlength="16" placeholder="1234 5678 9012 3456">
+
+            <div style="display: flex; gap: 15px;">
+              <div style="flex:1;">
+                <label>Expiry (MM/YY)</label>
+                <input type="text" name="expiry" placeholder="07/28">
+              </div>
+              <div style="flex:1;">
+                <label>CVV</label>
+                <input type="text" name="cvv" maxlength="3" placeholder="123">
+              </div>
+            </div>
+          </div>
+
+          <label>Email for Receipt</label>
+          <input type="email" name="email" placeholder="example@email.com" required>
+
+          <button type="submit" class="btn">Pay Now</button>
+          <button type="button" class="btn cancel" onclick="window.location.href='booking_type.html'">Cancel</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Firebase and Payment Script -->
+  <script type="module">
+    import { db, auth } from "./JS/Firebase.js";
+    import { collection, doc, getDoc, addDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    const appointmentIDEl = document.querySelector(".appointment-id");
+    const customerNameEl = document.querySelector(".customer-name");
+    const serviceNameEl = document.querySelector(".service-name");
+    const dyeNameEl = document.querySelector(".dye-name");
+    const locationNameEl = document.querySelector(".location-name");
+    const appointmentDateEl = document.querySelector(".appointment-date");
+    const appointmentTimeEl = document.querySelector(".appointment-time");
+    const stylistNameEl = document.querySelector(".stylist-name");
+    const durationEl = document.querySelector(".duration");
+    const totalAmountEl = document.querySelector(".total-amount");
+    const paymentForm = document.getElementById("payment-form");
+    const paymentMethod = document.getElementById('payment_method');
+    const cardSection = document.getElementById('card-section');
+    cardSection.style.display = 'none';
+
+    paymentMethod.addEventListener('change', () => {
+      cardSection.style.display = (paymentMethod.value === 'card') ? 'block' : 'none';
+    });
+
+    function getAppointmentIDFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('appointmentID');
+    }
+
+    async function loadAppointment(user) {
+      const appointmentID = getAppointmentIDFromURL();
+      if (!appointmentID) return alert("No appointment ID found in URL!");
+
+      const snap = await getDoc(doc(db, "appointments", appointmentID));
+      if (!snap.exists()) return alert("Appointment not found!");
+
+      const appointment = snap.data();
+
+      // Fill in DOM
+      appointmentIDEl.textContent = appointment.appointmentID;
+      customerNameEl.textContent = appointment.customerName;
+      serviceNameEl.textContent = appointment.serviceName;
+      dyeNameEl.textContent = appointment.dye || "-";
+      locationNameEl.textContent = appointment.location || "-";
+      appointmentDateEl.textContent = appointment.appointmentDate;
+      appointmentTimeEl.textContent = appointment.appointmentTime;
+      stylistNameEl.textContent = appointment.barber;
+      durationEl.textContent = appointment.duration_min ? appointment.duration_min + " mins" : "-";
+      
+      totalAmountEl.textContent = "R" + (appointment.price || 0);
+
+      // Autofill card name
+      const cardNameInput = document.querySelector('input[name="card_name"]');
+      if (cardNameInput) cardNameInput.value = appointment.customerName;
+    }
+
+    auth.onAuthStateChanged(user => {
+      if (!user) {
+        alert("⚠️ Please log in to view your booking.");
+        return;
+      }
+      loadAppointment(user);
+    });
+
+    paymentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = auth.currentUser;
+      if (!user) return alert("⚠️ Please log in to make a payment.");
+
+      const appointmentID = getAppointmentIDFromURL();
+      if (!appointmentID) return alert("No appointment ID found!");
+
+      const snap = await getDoc(doc(db, "appointments", appointmentID));
+      if (!snap.exists()) return alert("Appointment not found!");
+
+      const appointment = snap.data();
+      const paymentsRef = collection(db, "payments");
+
+      try {
+        // Create payment record
+        await addDoc(paymentsRef, {
+          paymentID: "PAY" + Date.now(),
+          appointmentID: appointment.appointmentID,
+          amount: appointment.price || 0,
+          status: "Paid",
+          paymentDate: serverTimestamp(),
+          method: paymentMethod.value
+        });
+
+        // UPDATE: Change appointment status from "Pending Payment" to "Booked"
+        await setDoc(doc(db, "appointments", appointmentID), {
+          status: "Booked"
+        }, { merge: true }); // merge: true keeps all other fields unchanged
+
+        alert("✅ Payment successful! Your appointment is now confirmed.");
+        window.location.href = "index.html";
+      } catch (err) {
+        console.error(err);
+        alert("❌ Payment failed. Try again.");
+      }
+    });
+  </script>
+
+</body>
+</html>
